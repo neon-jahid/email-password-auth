@@ -1,21 +1,28 @@
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import React from 'react';
+import React, { useState } from 'react';
 import { auth } from '../../Firebase/firebase.init';
 
 function Register() {
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState(false);
     function handleRegister(event) {
         event.preventDefault();
-
         const email = event.target.email.value;
         const pass = event.target.password.value;
         console.log('clicked', email, pass);
 
+        //Reset Error
+        setError('');
+        setSuccess(false);
+
         createUserWithEmailAndPassword(auth, email, pass)
             .then((result) => {
                 console.log('After creation of a new user', result.user);
+                setSuccess(true);
             })
             .catch((error) => {
-                console.log(error);
+                setError(error.message);
+                console.log(error.message);
             });
     }
 
@@ -79,7 +86,8 @@ function Register() {
                         </button>
                     </div>
                 </form>
-
+                {error && <p className='text-red-600 text-center py-3'>{error}</p>}
+                {success && <p className='text-green-600 text-center py-3'>{'Account Created Successfully'}</p>}
                 <p className='mt-10 text-center text-sm/6 test-black-400'>
                     Not a member?
                     <a
