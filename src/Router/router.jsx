@@ -7,6 +7,7 @@ import Contact from '../Pages/Contact';
 import Products from '../Pages/Products';
 import Login from '../Pages/Auth/Login';
 import Register from '../Pages/Auth/Register';
+import Items from '../Pages/Items';
 
 export const router = createBrowserRouter([
     {
@@ -38,6 +39,10 @@ export const router = createBrowserRouter([
             {
                 path: 'register',
                 Component: Register,
+            },
+            {
+                path: 'items',
+                Component: Items,
             },
         ],
     },

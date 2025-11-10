@@ -19,6 +19,9 @@ function Header() {
                     <li>
                         <NavLink to={'/products'}>Products</NavLink>
                     </li>
+                    <li>
+                        <NavLink to={'/items'}>Items</NavLink>
+                    </li>
                 </ul>
 
                 <ul className='flex gap-5 my-8'>

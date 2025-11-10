@@ -5,11 +5,22 @@ import { auth } from '../../Firebase/firebase.init';
 function Register() {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState(false);
+
+    const [showPassword, setShowPassword] = useState(false);
+
+    const handleTogglePassword = (e) => {
+        e.preventDefault();
+        setShowPassword(!showPassword);
+    };
+
+    const passwordPattern = /^(?=.*\d).{6,}$/;
+
     function handleRegister(event) {
         event.preventDefault();
         const email = event.target.email.value;
         const pass = event.target.password.value;
-        console.log('clicked', email, pass);
+        const terms = event.target.terms.checked;
+        console.log('clicked', email, pass, terms);
 
         //Reset Error
         setError('');
@@ -24,6 +35,12 @@ function Register() {
                 setError(error.message);
                 console.log(error.message);
             });
+
+        if (!passwordPattern.test(pass)) {
+            console.log('password didnt match');
+            setError('Password must have to be 6 character longer');
+            return;
+        }
     }
 
     return (
@@ -66,15 +83,34 @@ function Register() {
                                 </a>
                             </div> */}
                         </div>
-                        <div className='mt-2'>
+                        <div className='mt-2 relative'>
                             <input
                                 id='password'
                                 autoComplete='current-password'
-                                type='password'
+                                type={showPassword ? 'text' : 'password'}
                                 name='password'
                                 required
                                 className=' border block w-full rounded-md bg-white/5 px-3 py-1.5 text-base test-black outline-1 -outline-offset-1 outline-white/10 placeholder:test-black-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6'
                             />
+                            <button
+                                onClick={handleTogglePassword}
+                                className='absolute top-2 right-4'>
+                                <img
+                                    className='w-6 cursor-pointer'
+                                    src='./visibility.png'
+                                    alt=''
+                                />
+                            </button>
+                        </div>
+                        <div>
+                            <label>
+                                <input
+                                    type='checkbox'
+                                    name='terms'
+                                    className='my-6'
+                                />
+                                Accept our terms and condition
+                            </label>
                         </div>
                     </div>
 
